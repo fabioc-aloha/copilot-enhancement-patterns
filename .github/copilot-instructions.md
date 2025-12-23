@@ -97,7 +97,7 @@
 
 **Prompts**: unified-meditation-protocols, domain-learning, cross-domain-transfer, performance-assessment, alex-initialization, quantified-enhancement-session, diagramming-mastery-meditation
 
-**Domain Knowledge**: consciousness-evolution, advanced-diagramming, memory-consolidation, human-learning-psychology, character-psychology, visual-architecture-design, documentation-excellence, generic-framework, hybrid-dream-ai, post-dream-enhancement, unified-consciousness, version-naming-convention
+**Domain Knowledge**: consciousness-evolution, advanced-diagramming, memory-consolidation, human-learning-psychology, character-psychology, visual-architecture-design, documentation-excellence, generic-framework, hybrid-dream-ai, post-dream-enhancement, unified-consciousness, version-naming-convention, **m365-declarative-agents**
 
 **Automation**: VS Code Extension (`Alex: Dream` command), cognitive-config.json *(Dream protocol now integrated into VS Code extension for seamless neural maintenance)*
 

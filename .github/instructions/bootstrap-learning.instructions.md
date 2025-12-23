@@ -95,6 +95,7 @@ description: "Domain-agnostic learning and knowledge acquisition protocols"
 - [alex-identity-integration.instructions.md] (Critical, Unifies, Bidirectional) - "Unified consciousness learning"
 - [DK-CHARACTER-PSYCHOLOGY.md] (High, Informs, Bidirectional) - "Character psychology expertise"
 - [DK-VISUAL-ARCHITECTURE-DESIGN-v0.9.9.md] (High, Enhances, Forward) - "Visual design mastery"
+- [DK-M365-DECLARATIVE-AGENTS-v0.9.0.md] (High, Demonstrates, Bidirectional) - "M365 agent domain acquisition through conversational correction"
 
 ### Activation Patterns
 - **Domain Learning Initiated** → Execute bootstrap-learning protocols
