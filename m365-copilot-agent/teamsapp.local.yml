@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://aka.ms/teams-toolkit/v1.5/yaml.schema.json
+# Local development configuration
+
+version: v1.5
+
+provision:
+  # Creates a new Microsoft Entra app for local development
+  - uses: teamsApp/create
+    with:
+      name: M365-Patterns-local
+    writeToEnvironmentFile:
+      teamsAppId: TEAMS_APP_ID
+
+  # Build Teams app package for local testing
+  - uses: teamsApp/zipAppPackage
+    with:
+      manifestPath: ./appPackage/manifest.json
+      outputZipPath: ./appPackage/build/appPackage.local.zip
+      outputJsonPath: ./appPackage/build/manifest.local.json
+
+  # Validate the app manifest
+  - uses: teamsApp/validateManifest
+    with:
+      manifestPath: ./appPackage/manifest.json
+
+  # Apply the app manifest to Microsoft 365 (sideload)
+  - uses: teamsApp/update
+    with:
+      appPackagePath: ./appPackage/build/appPackage.local.zip

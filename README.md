@@ -1,158 +1,130 @@
 # Copilot Enhancement Patterns
 
-> 📚 A comprehensive pattern library and M365 Copilot Declarative Agent for maximizing productivity with Microsoft 365 Copilot.
+> 🤖 An M365 Copilot Declarative Agent that helps you write better prompts and get better results using Dialog Engineering methodology.
 
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![MkDocs](https://img.shields.io/badge/docs-MkDocs%20Material-blue)](https://squidfunk.github.io/mkdocs-material/)
 [![M365 Copilot](https://img.shields.io/badge/M365-Copilot%20Agent-purple)](https://learn.microsoft.com/microsoft-365-copilot/)
 
-## 🎯 Overview
+## 🎯 What is This?
 
-This project provides **practical, tested patterns** for getting real value from Microsoft 365 Copilot across all M365 applications. It combines:
+An **M365 Copilot Declarative Agent** that runs directly inside Microsoft 365 Copilot and helps users:
 
-1. **📖 Documentation Site** — Searchable pattern library with templates, examples, and training
-2. **🤖 M365 Copilot Agent** — AI assistant that helps users apply patterns in context
+- **Recommend patterns** — Suggests the best prompting approach for your task
+- **Improve prompts** — Transforms weak one-shot prompts into effective multi-turn dialogues
+- **Provide verification checklists** — Ensures accuracy for critical outputs
+- **Teach methodology** — Explains Dialog Engineering principles with examples
 
 ### Who is this for?
 
-- **Business Users** — Get more from your Copilot license with proven prompting strategies
+- **Business Users** — Get more value from your Copilot license
 - **IT Administrators** — Deploy best practices across your organization
 - **Copilot Champions** — Train others with structured methodology
 
 ## 🚀 Quick Start
 
-### Documentation Site (Coming Soon)
+### Prerequisites
 
-```bash
-# Local development
-pip install mkdocs-material
-mkdocs serve
-```
+| Requirement | Details |
+|-------------|---------|
+| M365 Copilot License | Required for testing the agent |
+| VS Code | With M365 Agents Toolkit extension |
+| Node.js 18+ | For toolkit CLI operations |
+| SharePoint Site | For hosting pattern knowledge |
 
-### M365 Copilot Agent (Coming Soon)
+### Setup
 
-Requires Microsoft 365 Copilot license. See [Agent Documentation](docs/agent/README.md).
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/fabioc-aloha/copilot-enhancement-patterns.git
+   cd copilot-enhancement-patterns
+   ```
 
-## 📚 What's Included
+2. **Install M365 Agents Toolkit**
 
-### Core Pattern Categories
+   In VS Code, install extension: `TeamsDevApp.ms-teams-vscode-extension`
 
-| Category | Description | Status |
-|----------|-------------|--------|
-| **Foundational Patterns** | Applies across all M365 apps | 🏗️ In Progress |
-| **Word Patterns** | Document creation, analysis, editing | 📋 Planned |
-| **Excel Patterns** | Data analysis, formulas, insights | 📋 Planned |
-| **PowerPoint Patterns** | Presentation design and content | 📋 Planned |
-| **Outlook Patterns** | Email management and communication | 📋 Planned |
-| **Teams Patterns** | Collaboration and meeting productivity | 📋 Planned |
-| **M365 Chat Patterns** | Cross-app synthesis and research | 📋 Planned |
+3. **Configure your tenant**
 
-### Training Tracks
+   Edit `m365-copilot-agent/env/.env.dev`:
+   ```
+   SHAREPOINT_TENANT=yourtenant
+   ```
 
-- **Beginner** — First-time Copilot users (under 2 hours)
-- **Intermediate** — Power users seeking advanced techniques
-- **Role-Based** — Tailored tracks for executives, managers, analysts
+4. **Create SharePoint site**
+
+   Create a site named "CopilotPatterns" and upload contents of `m365-copilot-agent/src/knowledge/`
+
+5. **Provision the agent**
+
+   In VS Code: `Ctrl+Shift+P` → `Teams Toolkit: Provision`
+
+6. **Test in M365 Copilot**
+
+   Go to [M365 Copilot](https://m365.cloud.microsoft/chat), select the agent, and try:
+   > "What pattern should I use for drafting emails?"
+
+## 📚 Five Core Patterns
+
+| Pattern | Problem Solved | Key Idea |
+|---------|---------------|----------|
+| **Iterative Refinement** | One-shot prompts fail | Generate → Evaluate → Refine → Polish |
+| **Context Priming** | Copilot lacks your context | RCCTF: Role, Context, Constraints, Task, Format |
+| **Verification Loop** | AI can hallucinate | Generate → Verify → Correct cycle |
+| **Task Decomposition** | Complex requests overwhelm | Break into sequential, manageable steps |
+| **Output Structuring** | Unstructured outputs unusable | Explicitly specify format and structure |
 
 ## 🏗️ Project Structure
 
 ```
 copilot-enhancement-patterns/
-├── docs/                          # MkDocs documentation source
-│   ├── patterns/                  # Pattern library
-│   │   ├── foundational/         # Core patterns
-│   │   ├── word/                 # Word-specific
-│   │   ├── excel/                # Excel-specific
-│   │   └── ...
-│   ├── training/                  # Training tracks
-│   ├── governance/                # Security & compliance
-│   └── agent/                     # Agent usage guide
-├── m365-copilot-agent/           # M365 Declarative Agent
+├── m365-copilot-agent/           # 🎯 PRIMARY: M365 Declarative Agent
 │   ├── appPackage/
 │   │   ├── manifest.json         # Teams/M365 app manifest
 │   │   └── declarativeAgent.json # Agent instructions
-│   └── src/knowledge/            # SharePoint knowledge files
-├── templates/                     # Downloadable templates
-├── domain-knowledge/              # Project methodology (Alex architecture)
-├── mkdocs.yml                     # Site configuration
-└── PLAN-COPILOT-ENHANCEMENT-PATTERNS.md  # Detailed project plan
+│   ├── src/knowledge/            # Pattern content for SharePoint
+│   │   └── patterns/foundational/
+│   ├── env/                      # Environment configuration
+│   └── teamsapp.yml              # M365 Agents Toolkit config
+├── domain-knowledge/             # Project methodology
+├── PLAN-*.md                     # Detailed project plan
+└── README.md
 ```
 
-## 🎓 Methodology
-
-This project applies the **Dialog Engineering** methodology — a structured approach to AI-assisted research and knowledge work.
-
-> 📖 Read more: [Dialog Engineering: AI as Your Research Assistant](https://medium.com/@fabioc/dialog-engineering-ai-as-your-research-assistant-616a625e9853)
-
-## 📅 Roadmap
+## 📅 Roadmap (Agent-First)
 
 | Phase | Timeline | Focus |
 |-------|----------|-------|
-| **MVP** | Weeks 1-2 | 5 foundational patterns + basic agent |
-| **Expansion** | Weeks 3-4 | Word, Excel, Chat patterns |
-| **Training** | Weeks 5-6 | Beginner track + agent polish |
-| **Complete** | Weeks 7-8 | All apps + governance |
+| **MVP Agent** | Week 1 | 5 foundational patterns + working agent |
+| **Expansion** | Weeks 2-3 | Word, Excel, Outlook patterns |
+| **Templates** | Week 4 | Role templates + governance |
+| **Deploy** | Week 5 | Team pilot + iteration |
 
 See [PLAN-COPILOT-ENHANCEMENT-PATTERNS.md](PLAN-COPILOT-ENHANCEMENT-PATTERNS.md) for detailed timeline.
 
-## 🛠️ Development
+## 🎓 Methodology
 
-### Prerequisites
+This project applies **Dialog Engineering** — a structured approach to AI-assisted work that emphasizes:
 
-- Node.js 18+
-- Python 3.8+ (for MkDocs)
-- VS Code with [Microsoft 365 Agents Toolkit](https://marketplace.visualstudio.com/items?itemName=TeamsDevApp.ms-teams-vscode-extension)
-- M365 Copilot license (for agent testing)
+- Multi-turn refinement over one-shot prompts
+- Systematic context priming
+- Verification loops for accuracy
+- Task decomposition for complexity
 
-### Local Setup
-
-```bash
-# Clone repository
-git clone https://github.com/fabioc-aloha/copilot-enhancement-patterns.git
-cd copilot-enhancement-patterns
-
-# Install documentation dependencies
-pip install mkdocs-material mkdocs-minify-plugin
-
-# Start local docs server
-mkdocs serve
-
-# Open http://localhost:8000
-```
-
-### Agent Development
-
-```bash
-# Install M365 Agents Toolkit in VS Code
-# Open m365-copilot-agent folder
-# F5 to launch in Teams/M365
-```
+> 📖 [Dialog Engineering: AI as Your Research Assistant](https://medium.com/@fabioc/dialog-engineering-ai-as-your-research-assistant-616a625e9853)
 
 ## 🤝 Contributing
 
-Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
-
-### Ways to Contribute
-
-- 🐛 Report issues or suggest patterns
-- 📝 Submit new patterns or improvements
-- 🌍 Help with translations
-- ⭐ Star the repo if you find it useful!
+Contributions welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) (coming soon).
 
 ## 📄 License
 
-This work is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
+Content is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
-You are free to:
-- **Share** — copy and redistribute the material
-- **Adapt** — remix, transform, and build upon the material
+## 🔗 Resources
 
-Under the following terms:
-- **Attribution** — Give appropriate credit and link to the license
-
-## 📬 Contact
-
-**Author**: Fabio Correa
-**Project**: Part of the Copilot Enhancement initiative
+- [M365 Agents Toolkit Documentation](https://learn.microsoft.com/microsoft-365/developer/overview-m365-agents-toolkit)
+- [Declarative Agent Schema](https://learn.microsoft.com/microsoft-365-copilot/extensibility/declarative-agent-manifest)
+- [M365 Copilot Extensibility](https://learn.microsoft.com/microsoft-365-copilot/extensibility/)
 
 ---
 

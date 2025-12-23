@@ -1,0 +1,35 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/vDevPreview/MicrosoftTeams.schema.json",
+  "manifestVersion": "devPreview",
+  "version": "1.0.0",
+  "id": "${{TEAMS_APP_ID}}",
+  "developer": {
+    "name": "Fabio Correa",
+    "websiteUrl": "https://github.com/fabioc-aloha/copilot-enhancement-patterns",
+    "privacyUrl": "https://github.com/fabioc-aloha/copilot-enhancement-patterns/blob/main/PRIVACY.md",
+    "termsOfUseUrl": "https://github.com/fabioc-aloha/copilot-enhancement-patterns/blob/main/TERMS.md"
+  },
+  "name": {
+    "short": "M365 Patterns",
+    "full": "M365 Copilot Enhancement Patterns"
+  },
+  "description": {
+    "short": "Dialog Engineering patterns for better Copilot results",
+    "full": "Get pattern recommendations, optimized prompts, and verification guidance based on Dialog Engineering methodology. Works across Word, Excel, PowerPoint, Outlook, Teams, and M365 Chat."
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "accentColor": "#0078D4",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "m365PatternsAgent",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": ["messageTeamMembers"],
+  "validDomains": ["*.sharepoint.com", "*.microsoft.com"]
+}

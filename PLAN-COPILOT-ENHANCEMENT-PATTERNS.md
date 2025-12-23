@@ -1,15 +1,17 @@
 # Copilot Enhancement Patterns — Project Plan
 
 **Project Codename**: `copilot-enhancement-patterns`
-**Version**: Plan v1.6.0
+**Version**: Plan v1.7.0
 **Created**: 2025-12-23
 **Last Revised**: 2025-12-23
 **Author**: Fabio Correa
-**Status**: Ready to Execute
+**Status**: Ready to Execute — Agent-First
 
+> **Revision Notes v1.7.0**: **AGENT-FIRST PIVOT**. Deferred MkDocs documentation site to focus exclusively on M365 Declarative Agent. Pattern content created directly in SharePoint knowledge structure. Public docs site moved to Phase 5 (optional). Simplified timeline and reduced effort by ~40%.
+>
 > **Revision Notes v1.6.0**: Added adjusted deployment strategy (personal → team → org-wide) based on dependency validation. Admin approval path pending—personal testing proceeds immediately. Repository is now development workspace.
 >
-> **Revision Notes v1.5.0**: Comprehensive top-to-bottom revision. Fixed section organization, removed duplicate content, ensured consistency with M365 Declarative Agent throughout. Plan now totals ~1600 lines with clear structure.
+> **Revision Notes v1.5.0**: Comprehensive top-to-bottom revision. Fixed section organization, removed duplicate content, ensured consistency with M365 Declarative Agent throughout.
 >
 > **Revision Notes v1.4.0**: Changed agent from GitHub Copilot Chat Participant to **Microsoft 365 Copilot Declarative Agent**. Agent now runs directly in M365 Copilot (Word, Excel, Outlook, Teams, M365 Chat) using SharePoint knowledge grounding. Updated project structure, timeline, and effort estimates.
 >
@@ -25,15 +27,14 @@
 
 Create a comprehensive **pattern library and implementation guide** for maximizing effectiveness with Microsoft 365 Copilot, applying Dialog Engineering methodology to enterprise AI assistant interactions. The project bridges the gap between Copilot's capabilities and real-world user struggles through documented patterns, templates, and training materials.
 
-**🆕 Now includes**: A **Microsoft 365 Copilot Declarative Agent** that provides real-time pattern recommendations and prompt optimization directly within M365 apps (Word, Excel, PowerPoint, Outlook, Teams, M365 Chat).
+**Core Deliverable**: A **Microsoft 365 Copilot Declarative Agent** that provides real-time pattern recommendations and prompt optimization directly within M365 apps (Word, Excel, PowerPoint, Outlook, Teams, M365 Chat).
 
 **Primary Goals**:
-1. Document proven patterns for effective Copilot interactions
-2. Create reusable prompt templates for common enterprise scenarios
-3. Develop training curriculum for enterprise Copilot adoption
-4. Build measurement framework for Copilot ROI
-5. Establish best practices for human-AI collaboration in M365
-6. **🆕 Ship an M365 Copilot agent** with interactive pattern guidance
+1. **🎯 Ship an M365 Copilot agent** with interactive pattern guidance (PRIMARY)
+2. Document proven patterns for effective Copilot interactions (in SharePoint KB)
+3. Create reusable prompt templates for common enterprise scenarios
+4. Establish best practices for human-AI collaboration in M365
+5. *(Deferred)* Public documentation site, training curriculum, ROI framework
 
 **Target Audiences**:
 - **Primary**: Enterprise users struggling with Copilot adoption
@@ -95,178 +96,60 @@ Apply the published Dialog Engineering methodology to transform Copilot interact
 
 ---
 
-## Architecture Design
+## Architecture Design (Agent-First)
 
 ### Project Structure
 
 ```
 copilot-enhancement-patterns/
-├── docs/                           # Main documentation site
-│   ├── index.md                    # Landing page
-│   ├── getting-started/
-│   │   ├── what-is-dialog-engineering.md
-│   │   ├── copilot-fundamentals.md
-│   │   └── your-first-pattern.md
-│   │
-│   ├── patterns/                   # Core pattern library
-│   │   ├── index.md               # Pattern catalog
-│   │   ├── foundational/
-│   │   │   ├── iterative-refinement.md
-│   │   │   ├── context-priming.md
-│   │   │   ├── output-structuring.md
-│   │   │   ├── verification-loop.md
-│   │   │   └── task-decomposition.md
-│   │   │
-│   │   ├── word/
-│   │   │   ├── document-drafting.md
-│   │   │   ├── editing-revision.md
-│   │   │   ├── summarization.md
-│   │   │   ├── style-transformation.md
-│   │   │   └── template-population.md
-│   │   │
-│   │   ├── excel/
-│   │   │   ├── formula-generation.md
-│   │   │   ├── data-analysis.md
-│   │   │   ├── visualization-creation.md
-│   │   │   ├── pivot-insights.md
-│   │   │   └── what-if-scenarios.md
-│   │   │
-│   │   ├── powerpoint/
-│   │   │   ├── presentation-creation.md
-│   │   │   ├── slide-enhancement.md
-│   │   │   ├── speaker-notes.md
-│   │   │   ├── narrative-flow.md
-│   │   │   └── visual-suggestions.md
-│   │   │
-│   │   ├── outlook/
-│   │   │   ├── email-drafting.md
-│   │   │   ├── meeting-summarization.md
-│   │   │   ├── action-item-extraction.md
-│   │   │   ├── response-coaching.md
-│   │   │   └── calendar-optimization.md
-│   │   │
-│   │   ├── teams/
-│   │   │   ├── meeting-recap.md
-│   │   │   ├── chat-summarization.md
-│   │   │   ├── action-tracking.md
-│   │   │   ├── decision-documentation.md
-│   │   │   └── follow-up-generation.md
-│   │   │
-│   │   ├── microsoft-365-chat/
-│   │   │   ├── cross-app-queries.md
-│   │   │   ├── information-synthesis.md
-│   │   │   ├── document-discovery.md
-│   │   │   ├── people-insights.md
-│   │   │   └── project-status.md
-│   │   │
-│   │   └── advanced/
-│   │       ├── chain-of-thought.md
-│   │       ├── persona-prompting.md
-│   │       ├── few-shot-examples.md
-│   │       ├── constraint-specification.md
-│   │       └── multi-turn-orchestration.md
-│   │
-│   ├── templates/                  # Ready-to-use templates
-│   │   ├── index.md
-│   │   ├── by-role/
-│   │   │   ├── executive.md
-│   │   │   ├── manager.md
-│   │   │   ├── analyst.md
-│   │   │   ├── sales.md
-│   │   │   ├── hr.md
-│   │   │   ├── marketing.md
-│   │   │   └── finance.md
-│   │   │
-│   │   └── by-task/
-│   │       ├── status-reports.md
-│   │       ├── meeting-prep.md
-│   │       ├── research-synthesis.md
-│   │       ├── communication-drafts.md
-│   │       └── data-analysis.md
-│   │
-│   ├── training/                   # Training curriculum
-│   │   ├── index.md
-│   │   ├── beginner/
-│   │   │   ├── module-1-foundations.md
-│   │   │   ├── module-2-first-patterns.md
-│   │   │   └── module-3-daily-workflow.md
-│   │   │
-│   │   ├── intermediate/
-│   │   │   ├── module-4-advanced-patterns.md
-│   │   │   ├── module-5-cross-app.md
-│   │   │   └── module-6-customization.md
-│   │   │
-│   │   └── advanced/
-│   │       ├── module-7-orchestration.md
-│   │       ├── module-8-governance.md
-│   │       └── module-9-measurement.md
-│   │
-│   ├── governance/                 # Enterprise governance
-│   │   ├── index.md
-│   │   ├── data-security.md
-│   │   ├── compliance-patterns.md
-│   │   ├── sensitive-content.md
-│   │   ├── audit-logging.md
-│   │   └── acceptable-use.md
-│   │
-│   ├── measurement/                # ROI framework
-│   │   ├── index.md
-│   │   ├── time-savings.md
-│   │   ├── quality-metrics.md
-│   │   ├── adoption-tracking.md
-│   │   ├── roi-calculator.md
-│   │   └── success-stories.md
-│   │
-│   └── reference/
-│       ├── copilot-capabilities.md
-│       ├── known-limitations.md
-│       ├── troubleshooting.md
-│       └── glossary.md
+├── m365-copilot-agent/             # 🎯 PRIMARY: M365 Declarative Agent
+│   ├── appPackage/
+│   │   ├── manifest.json           # Teams/M365 app manifest
+│   │   ├── declarativeAgent.json   # Agent instructions + capabilities
+│   │   ├── color.png               # App icon (192x192)
+│   │   └── outline.png             # App icon outline (32x32)
+│   ├── src/
+│   │   └── knowledge/              # Pattern knowledge for SharePoint grounding
+│   │       ├── patterns/
+│   │       │   ├── foundational/
+│   │       │   │   ├── iterative-refinement.md
+│   │       │   │   ├── context-priming.md
+│   │       │   │   ├── output-structuring.md
+│   │       │   │   ├── verification-loop.md
+│   │       │   │   └── task-decomposition.md
+│   │       │   ├── word/
+│   │       │   │   └── ... (5 patterns)
+│   │       │   ├── excel/
+│   │       │   │   └── ... (5 patterns)
+│   │       │   ├── powerpoint/
+│   │       │   │   └── ... (5 patterns)
+│   │       │   ├── outlook/
+│   │       │   │   └── ... (5 patterns)
+│   │       │   ├── teams/
+│   │       │   │   └── ... (5 patterns)
+│   │       │   └── microsoft-365-chat/
+│   │       │       └── ... (3 patterns)
+│   │       ├── templates/
+│   │       │   ├── by-role/
+│   │       │   │   ├── executive.md
+│   │       │   │   ├── manager.md
+│   │       │   │   └── analyst.md
+│   │       │   └── by-task/
+│   │       │       ├── status-reports.md
+│   │       │       ├── meeting-prep.md
+│   │       │       └── research-synthesis.md
+│   │       └── governance/
+│   │           ├── data-security.md
+│   │           └── verification-checklist.md
+│   ├── teamsapp.yml                # M365 Agents Toolkit config
+│   ├── teamsapp.local.yml          # Local dev config
+│   └── README.md                   # Agent-specific documentation
 │
-├── templates/                      # Downloadable template files
-│   ├── prompts/
-│   │   ├── word-templates.json
-│   │   ├── excel-templates.json
-│   │   ├── powerpoint-templates.json
-│   │   ├── outlook-templates.json
-│   │   └── teams-templates.json
-│   │
-│   ├── checklists/
-│   │   ├── pre-prompt-checklist.md
-│   │   ├── output-verification.md
-│   │   └── governance-review.md
-│   │
-│   └── worksheets/
-│       ├── pattern-selection-guide.xlsx
-│       ├── roi-calculator.xlsx
-│       └── adoption-tracker.xlsx
+├── domain-knowledge/               # Alex cognitive architecture (project methodology)
+│   └── ...
 │
-├── examples/                       # Real-world examples
-│   ├── before-after/
-│   │   ├── email-drafting/
-│   │   ├── report-generation/
-│   │   ├── data-analysis/
-│   │   └── presentation-creation/
-│   │
-│   └── case-studies/
-│       ├── sales-team.md
-│       ├── hr-department.md
-│       ├── finance-analysis.md
-│       └── executive-office.md
-│
-├── tools/                          # Supporting tools
-│   ├── prompt-builder/             # Interactive prompt builder
-│   │   ├── index.html
-│   │   ├── app.js
-│   │   └── patterns.json
-│   │
-│   └── assessment/                 # Copilot readiness assessment
-│       ├── questionnaire.json
-│       └── scoring.js
-│
-├── mkdocs.yml                      # Documentation site config
+├── PLAN-COPILOT-ENHANCEMENT-PATTERNS.md  # This plan
 ├── README.md
-├── CONTRIBUTING.md
 ├── LICENSE (CC BY 4.0)             # Creative Commons for docs
 ├── .github/
 │   └── workflows/
@@ -1197,72 +1080,75 @@ Establish clear data classification guidance:
 
 ---
 
-## Development Phases — Unified Timeline
+## Development Phases — Agent-First Timeline
 
 ### Philosophy
 
-**Ship early, iterate fast.** Documentation and M365 Agent development run in parallel. Each phase has a clear Definition of Done and a Go/No-Go decision gate.
+**Ship the agent fast.** Focus exclusively on the M365 Declarative Agent. Pattern content is created directly in SharePoint knowledge structure. Public docs site deferred to optional phase.
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│              UNIFIED DELIVERY TIMELINE (8 weeks)                │
+│              AGENT-FIRST TIMELINE (5 weeks core)                │
 ├─────────────────────────────────────────────────────────────────┤
 │                                                                  │
-│  WEEK 1-2: 🚀 MVP LAUNCH                                        │
-│  ├── [DOCS] Site + 5 foundational patterns                      │
-│  ├── [M365] Declarative agent + SharePoint knowledge setup      │
-│  └── 🚦 GATE: Site live? Agent responds in M365 Copilot?        │
+│  WEEK 1: 🚀 MVP AGENT                                           │
+│  ├── [M365] Scaffold agent + manifest + instructions            │
+│  ├── [M365] 5 foundational patterns in knowledge/               │
+│  ├── [M365] Set up SharePoint site + upload content             │
+│  └── 🚦 GATE: Agent responds in M365 Copilot?                   │
 │                                                                  │
-│  WEEK 3-4: 📚 EXPANSION                                         │
-│  ├── [DOCS] Word + Excel patterns + examples                    │
-│  ├── [M365] Upload patterns to SharePoint, refine instructions  │
-│  └── 🚦 GATE: 18 patterns? Agent grounded on all content?       │
+│  WEEK 2-3: 📚 PATTERN EXPANSION                                 │
+│  ├── [M365] Word + Excel + Outlook patterns (15 total)          │
+│  ├── [M365] Upload to SharePoint, test grounding                │
+│  ├── [M365] Refine instructions based on testing                │
+│  └── 🚦 GATE: 20 patterns grounded? Agent accurate?             │
 │                                                                  │
-│  WEEK 5-6: 🎓 TRAINING + AGENT POLISH                           │
-│  ├── [DOCS] Beginner training + role templates                  │
-│  ├── [M365] Final instructions + org-wide deployment request    │
-│  └── 🚦 GATE: Training usable? Agent approved for org?          │
+│  WEEK 4: 🎓 TEMPLATES + POLISH                                  │
+│  ├── [M365] Role templates (Executive, Manager, Analyst)        │
+│  ├── [M365] Governance content + verification guidance          │
+│  ├── [M365] Final instruction refinement                        │
+│  └── 🚦 GATE: Ready for team pilot?                             │
 │                                                                  │
-│  WEEK 7-8: 📊 COMPLETE                                          │
-│  ├── [DOCS] ROI framework + remaining apps + governance         │
-│  ├── [M365] Bug fixes + user feedback + documentation           │
-│  └── 🚦 GATE: 33 patterns? Agent deployed org-wide?             │
+│  WEEK 5: 🚢 DEPLOY + ITERATE                                    │
+│  ├── [M365] Team pilot deployment (if admin approved)           │
+│  ├── [M365] User feedback collection                            │
+│  ├── [M365] Bug fixes + knowledge updates                       │
+│  └── 🚦 GATE: Agent stable for broader rollout?                 │
 │                                                                  │
-│  WEEK 9-10: 🔧 OPTIONAL EXTRAS                                  │
-│  └── Only if Weeks 1-8 complete + user demand exists            │
+│  OPTIONAL: 📖 PUBLIC DOCS (if demand exists)                    │
+│  └── MkDocs site, GitHub Pages, training curriculum             │
 │                                                                  │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-### Phase 1: MVP Launch (Weeks 1-2)
+### Phase 1: MVP Agent (Week 1)
 
-| Stream | Task | Hours |
-|--------|------|-------|
-| 📄 Docs | Project scaffolding (MkDocs + CI/CD) | 5h |
-| 📄 Docs | 5 foundational patterns (deep) | 18h |
-| 📄 Docs | Landing page + getting started | 4h |
-| 🤖 M365 | Install M365 Agents Toolkit, scaffold project | 1.5h |
-| 🤖 M365 | Write agent instructions (v1) | 3h |
-| 🤖 M365 | Create conversation starters | 1h |
-| 🤖 M365 | Set up SharePoint site for knowledge | 2h |
-| 🤖 M365 | Upload foundational patterns to SharePoint | 2h |
-| 🤖 M365 | Configure knowledge grounding | 2h |
-| 🤖 M365 | Provision to dev tenant + initial testing | 3h |
-| | **Phase 1 Total** | **41.5h** |
-| | **With 20% buffer** | **50h** |
+| Task | Hours |
+|------|-------|
+| Install M365 Agents Toolkit, verify prerequisites | 1h |
+| Scaffold agent project structure | 1h |
+| Write agent instructions (v1) | 3h |
+| Create 5 conversation starters | 1h |
+| Write 5 foundational patterns (deep) | 12h |
+| Set up SharePoint site for knowledge | 2h |
+| Upload patterns to SharePoint | 1h |
+| Configure knowledge grounding in declarativeAgent.json | 1h |
+| Provision to tenant + initial testing | 2h |
+| **Phase 1 Total** | **24h** |
+| **With 20% buffer** | **29h** |
 
 **Definition of Done**:
-- [ ] Documentation site live at GitHub Pages URL
-- [ ] 5 foundational patterns published with examples
-- [ ] M365 Copilot agent responds to basic pattern questions
-- [ ] Agent grounded on foundational pattern knowledge
+- [ ] Agent package scaffolded with valid manifests
+- [ ] 5 foundational patterns written with examples
+- [ ] SharePoint site created with knowledge content
+- [ ] Agent responds to basic pattern questions in M365 Copilot
 
-**🚦 Go/No-Go Gate (End of Week 2)**:
-- ✅ **Go**: Site works, agent responds in M365 Copilot → Continue to Phase 2
-- ⚠️ **Adjust**: Major issues → Extend Phase 1 by 1 week
-- ❌ **Pivot**: M365 Copilot license issues → Reassess agent approach
+**🚦 Go/No-Go Gate (End of Week 1)**:
+- ✅ **Go**: Agent responds in M365 Copilot → Continue to Phase 2
+- ⚠️ **Adjust**: Provisioning issues → Debug before expanding content
+- ❌ **Pivot**: License/permission issues → Document blockers, escalate
 
 ---
 
